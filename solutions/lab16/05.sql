@@ -1,0 +1,1 @@
+SELECT username FROM app_user WHERE user_id IN (SELECT user_id FROM play GROUP BY user_id HAVING count(*) = (SELECT max(c) FROM (SELECT count(*) AS c FROM play GROUP BY user_id) s)) ORDER BY username;

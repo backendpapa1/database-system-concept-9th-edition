@@ -1,0 +1,1 @@
+SELECT r.name, r.rating FROM restaurant r WHERE r.restaurant_id IN (SELECT restaurant_id FROM orders GROUP BY restaurant_id HAVING count(*) >= 2) AND r.rating = (SELECT max(r2.rating) FROM restaurant r2 WHERE r2.restaurant_id IN (SELECT restaurant_id FROM orders GROUP BY restaurant_id HAVING count(*) >= 2)) ORDER BY r.name;

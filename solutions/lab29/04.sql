@@ -1,0 +1,1 @@
+SELECT c.name, sum(l.amount) AS total FROM customer c, loan l WHERE c.customer_id = l.customer_id GROUP BY c.name HAVING sum(l.amount) = (SELECT max(t) FROM (SELECT sum(amount) AS t FROM loan GROUP BY customer_id) s) ORDER BY c.name;

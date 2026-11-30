@@ -1,0 +1,1 @@
+SELECT o.order_id, c.name, p.name, oi.quantity FROM orders o, customer c, order_item oi, product p WHERE o.customer_id = c.customer_id AND o.order_id = oi.order_id AND oi.product_id = p.product_id ORDER BY o.order_id, p.name;

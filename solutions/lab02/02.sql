@@ -1,0 +1,3 @@
+SELECT DISTINCT genre
+FROM album
+ORDER BY genre ASC;

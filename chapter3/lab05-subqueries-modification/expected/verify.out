@@ -1,0 +1,14 @@
+booking_count	PASS
+cancelled_payments_gone	PASS
+checked_in_count	PASS
+fk_blocks_passenger_delete	PASS
+los_price_1	PASS
+los_price_13	PASS
+los_price_7	PASS
+new_booking	PASS
+new_passenger	PASS
+no_booking_passengers_gone	PASS
+no_cancelled_bookings	PASS
+non_los_price_2	PASS
+payment_count	PASS
+tunde_remains	PASS

@@ -1,0 +1,1 @@
+SELECT DISTINCT c.name FROM customer c, account a WHERE c.customer_id = a.customer_id AND a.branch_id IN (SELECT branch_id FROM account GROUP BY branch_id HAVING sum(balance) = (SELECT max(total) FROM (SELECT sum(balance) AS total FROM account GROUP BY branch_id) s)) ORDER BY c.name;

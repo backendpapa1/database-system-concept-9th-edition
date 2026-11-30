@@ -1,0 +1,1 @@
+SELECT f.flight_id, f.flight_no, sum(pay.amount) AS revenue FROM flight f, booking b, payment pay WHERE f.flight_id = b.flight_id AND b.booking_id = pay.booking_id GROUP BY f.flight_id, f.flight_no ORDER BY revenue DESC, f.flight_id;

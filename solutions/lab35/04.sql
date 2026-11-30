@@ -1,0 +1,1 @@
+SELECT f.origin, f.destination, count(*) AS n FROM flight f, booking b WHERE f.flight_id = b.flight_id GROUP BY f.origin, f.destination HAVING count(*) = (SELECT max(c) FROM (SELECT count(*) AS c FROM flight f2, booking b2 WHERE f2.flight_id = b2.flight_id GROUP BY f2.origin, f2.destination) s) ORDER BY f.origin, f.destination;

@@ -1,0 +1,1 @@
+SELECT c.name, sum(oi.quantity * oi.unit_price) AS revenue FROM customer c, orders o, order_item oi WHERE c.customer_id = o.customer_id AND o.order_id = oi.order_id GROUP BY c.name ORDER BY revenue DESC, c.name;

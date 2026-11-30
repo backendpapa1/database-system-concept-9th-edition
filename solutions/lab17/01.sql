@@ -1,0 +1,1 @@
+SELECT al.genre, sum(t.duration_sec) AS total_seconds FROM album al, track t, play p WHERE al.album_id = t.album_id AND t.track_id = p.track_id GROUP BY al.genre ORDER BY total_seconds DESC, al.genre;

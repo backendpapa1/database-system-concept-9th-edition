@@ -1,0 +1,1 @@
+SELECT DISTINCT c.name FROM customer c WHERE c.customer_id IN (SELECT o.customer_id FROM orders o, order_item oi, product p WHERE o.order_id = oi.order_id AND oi.product_id = p.product_id AND p.category = 'Books') ORDER BY c.name;

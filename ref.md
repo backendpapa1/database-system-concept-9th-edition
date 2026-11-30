@@ -1,3 +1,7 @@
+<!-- Kept for reference: this is the book's university schema.
+     The chapter 3 labs use their own real-world schemas instead;
+     see chapter3/README.md. -->
+
 Reference schema
 department(dept_name, building, budget)
 

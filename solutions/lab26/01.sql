@@ -1,0 +1,1 @@
+SELECT account_type, sum(balance) AS total FROM account GROUP BY account_type ORDER BY account_type;

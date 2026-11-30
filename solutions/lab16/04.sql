@@ -1,0 +1,1 @@
+SELECT al.title FROM album al WHERE EXISTS (SELECT 1 FROM track t WHERE t.album_id = al.album_id) AND NOT EXISTS (SELECT 1 FROM track t WHERE t.album_id = al.album_id AND t.duration_sec <= 200) ORDER BY al.title;

@@ -1,0 +1,1 @@
+SELECT b.name, count(*) AS n FROM branch b, account a WHERE b.branch_id = a.branch_id GROUP BY b.name HAVING count(*) = (SELECT max(c) FROM (SELECT count(*) AS c FROM account GROUP BY branch_id) s) ORDER BY b.name;

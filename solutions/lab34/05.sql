@@ -1,0 +1,1 @@
+SELECT DISTINCT p.name FROM passenger p, booking b, payment pay WHERE p.passenger_id = b.passenger_id AND b.booking_id = pay.booking_id AND pay.amount > (SELECT avg(amount) FROM payment) ORDER BY p.name;

@@ -1,0 +1,1 @@
+SELECT ap.city, sum(pay.amount) AS revenue FROM payment pay, booking b, flight f, airport ap WHERE pay.booking_id = b.booking_id AND b.flight_id = f.flight_id AND f.destination = ap.code GROUP BY ap.city ORDER BY revenue DESC, ap.city;

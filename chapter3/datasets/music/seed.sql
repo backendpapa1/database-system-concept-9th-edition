@@ -1,0 +1,106 @@
+-- Lab 02 seed data. Small on purpose: every expected answer is checkable by eye.
+
+INSERT INTO artist (artist_id, name, country, active_since) VALUES
+    (1, 'Burna Boy',   'Nigeria', 2012),
+    (2, 'Tems',        'Nigeria', 2018),
+    (3, 'SZA',         'USA',     2012),
+    (4, 'Adele',       'UK',      2006),
+    (5, 'Rema',        'Nigeria', 2019),
+    (6, 'Asake',       'Nigeria', 2022),
+    (7, 'Wizkid',      'Nigeria', 2009),
+    (8, 'The Midnight','USA',     2012);
+
+INSERT INTO album (album_id, artist_id, title, release_date, genre) VALUES
+    (1,  1, 'African Giant',              '2019-07-26', 'Afrofusion'),
+    (2,  2, 'For Broken Ears',            '2020-09-25', 'R&B'),
+    (3,  3, 'SOS',                        '2022-12-09', 'R&B'),
+    (4,  4, '30',                         '2021-11-19', 'Pop'),
+    (5,  5, 'Rave & Roses',               '2022-03-25', 'Afrofusion'),
+    (6,  6, 'Mr. Money with the Vibe',    '2022-09-08', 'Afrobeats'),
+    (7,  7, 'Made in Lagos',              '2020-10-30', 'Afrobeats'),
+    (8,  8, 'Endless Summer',             '2022-07-15', 'Synthwave'),
+    (9,  3, 'Ctrl',                       '2017-06-09', 'R&B'),
+    (10, 1, 'Twice as Tall',              '2020-08-14', 'Afrofusion'),
+    (11, 2, 'Born in the Wild',           '2024-06-07', 'R&B'),
+    (12, 4, 'New Horizons',               NULL,         'Pop');
+
+INSERT INTO track (track_id, album_id, title, duration_sec, explicit) VALUES
+    (101, 1,  'Anybody',          225, FALSE),
+    (102, 1,  'Ye',               232, FALSE),
+    (103, 2,  'Free Mind',        248, FALSE),
+    (104, 2,  'Higher',           218, FALSE),
+    (105, 3,  'Kill Bill',        153, FALSE),
+    (106, 3,  'Snooze',           201, FALSE),
+    (107, 4,  'Easy On Me',       224, FALSE),
+    (108, 4,  'Oh My God',        225, FALSE),
+    (109, 5,  'Calm Down',        239, FALSE),
+    (110, 5,  'Soundgasm',        207, TRUE),
+    (111, 6,  'Terminator',       154, TRUE),
+    (112, 6,  'Sungba',           209, FALSE),
+    (113, 7,  'Essence',          248, FALSE),
+    (114, 7,  'Ginger',           196, FALSE),
+    (115, 8,  'Vampires',         271, FALSE),
+    (116, 8,  'Sunset',           245, FALSE),
+    (117, 9,  'Love Galore',      275, TRUE),
+    (118, 9,  'The Weekend',      272, FALSE),
+    (119, 10, 'Wonderful',        213, FALSE),
+    (120, 10, 'Real Life',        250, FALSE),
+    (121, 11, 'Love Me JeJe',     195, FALSE),
+    (122, 4,  'Love in the Dark', 245, FALSE),
+    (123, 3,  'Nobody Gets Me',   195, FALSE),
+    (124, 1,  'City Boys',        143, TRUE),
+    (125, 3,  'Love Language',    190, FALSE);
+
+INSERT INTO app_user (user_id, username, country, plan, signup_date) VALUES
+    (1,  'adaeze',  'Nigeria',      'premium', '2023-01-15'),
+    (2,  'tunde',   'Nigeria',      'free',    '2023-02-20'),
+    (3,  'emeka',   'Nigeria',      'family',  '2023-03-05'),
+    (4,  'sophie',  'UK',           'premium', '2022-11-11'),
+    (5,  'james',   'USA',          'free',    '2023-06-18'),
+    (6,  'amara',   'Nigeria',      'premium', '2023-07-22'),
+    (7,  'kwame',   'Ghana',        'family',  '2022-09-30'),
+    (8,  'naledi',  'South Africa', 'premium', '2023-08-14'),
+    (9,  'liam',    'UK',           'free',    '2021-12-01'),
+    (10, 'zara',    'Nigeria',      'premium', '2024-01-09');
+
+INSERT INTO play (play_id, user_id, track_id, played_at, completed) VALUES
+    (1,  1,  101, '2024-01-02 08:15:00', TRUE),
+    (2,  1,  102, '2024-01-02 08:20:00', TRUE),
+    (3,  1,  103, '2024-01-03 19:00:00', TRUE),
+    (4,  1,  105, '2024-01-04 21:30:00', TRUE),
+    (5,  1,  113, '2024-01-05 07:45:00', TRUE),
+    (6,  2,  101, '2024-01-02 09:00:00', TRUE),
+    (7,  2,  104, '2024-01-03 12:30:00', FALSE),
+    (8,  2,  109, '2024-01-06 18:00:00', TRUE),
+    (9,  2,  110, '2024-01-06 18:05:00', TRUE),
+    (10, 3,  106, '2024-01-04 14:00:00', TRUE),
+    (11, 3,  107, '2024-01-05 16:15:00', TRUE),
+    (12, 3,  108, '2024-01-07 20:00:00', FALSE),
+    (13, 4,  103, '2024-01-08 10:00:00', TRUE),
+    (14, 4,  105, '2024-01-08 10:05:00', TRUE),
+    (15, 4,  117, '2024-01-09 22:00:00', TRUE),
+    (16, 4,  118, '2024-01-09 22:10:00', TRUE),
+    (17, 5,  111, '2024-01-10 11:30:00', TRUE),
+    (18, 5,  112, '2024-01-10 11:35:00', TRUE),
+    (19, 5,  113, '2024-01-11 13:00:00', FALSE),
+    (20, 5,  114, '2024-01-11 13:05:00', TRUE),
+    (21, 6,  115, '2024-01-12 20:30:00', TRUE),
+    (22, 6,  116, '2024-01-12 20:35:00', TRUE),
+    (23, 6,  119, '2024-01-13 21:00:00', TRUE),
+    (24, 6,  120, '2024-01-13 21:05:00', TRUE),
+    (25, 7,  121, '2024-01-14 09:00:00', TRUE),
+    (26, 7,  122, '2024-01-14 09:05:00', TRUE),
+    (27, 7,  123, '2024-01-15 10:00:00', FALSE),
+    (28, 8,  101, '2024-01-16 08:00:00', TRUE),
+    (29, 8,  109, '2024-01-16 08:05:00', TRUE),
+    (30, 8,  113, '2024-01-17 18:30:00', TRUE),
+    (31, 8,  125, '2024-01-17 18:35:00', FALSE),
+    (32, 9,  102, '2024-01-18 07:00:00', TRUE),
+    (33, 9,  103, '2024-01-18 07:05:00', TRUE),
+    (34, 10, 104, '2024-01-19 22:00:00', TRUE),
+    (35, 10, 105, '2024-01-19 22:05:00', TRUE),
+    (36, 10, 106, '2024-01-20 22:10:00', FALSE);
+
+-- Drill additions: a user who has never played anything.
+INSERT INTO app_user (user_id, username, country, plan, signup_date) VALUES
+    (11, 'bola', 'Nigeria', 'free', '2024-02-01');

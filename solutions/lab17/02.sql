@@ -1,0 +1,1 @@
+SELECT u.username, count(DISTINCT ar.artist_id) AS n FROM app_user u, play p, track t, album al, artist ar WHERE u.user_id = p.user_id AND p.track_id = t.track_id AND t.album_id = al.album_id AND al.artist_id = ar.artist_id GROUP BY u.username HAVING count(DISTINCT ar.artist_id) >= 3 ORDER BY u.username;

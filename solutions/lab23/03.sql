@@ -1,0 +1,1 @@
+SELECT DISTINCT c.name, p.name FROM customer c, orders o, order_item oi, product p WHERE c.customer_id = o.customer_id AND o.order_id = oi.order_id AND oi.product_id = p.product_id AND NOT EXISTS (SELECT 1 FROM review r WHERE r.customer_id = c.customer_id AND r.product_id = p.product_id) ORDER BY c.name, p.name;
